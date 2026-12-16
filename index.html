@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cadastro de Médicos · Hospital Bom Samaritano</title>
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f6f2;--card:#fff;--ink:#0f2f50;--mut:#5e6164;--line:#dcdad3;--zone:#fff4dc;--acc:#f8951d;--sol:#ffd886;--azul:#0ea8c5;--link:#0b7d93;--err:#c4122f;--ok:#0b7d93}
+@media (prefers-color-scheme:dark){:root{--bg:#0b1a2b;--card:#0f2f50;--ink:#f2f4f6;--mut:#a9b6c3;--line:#2a4a6b;--zone:#3a2a10;--link:#5fd3ea;--err:#ff6b81;--ok:#5fd3ea}}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;margin:0;line-height:1.15}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+[hidden]{display:none!important}
+
+.top{background:#fff;color:#0f2f50;position:sticky;top:0;z-index:20;border-bottom:1px solid #e6e4e4;box-shadow:0 2px 10px rgba(0,0,0,.06);padding-top:env(safe-area-inset-top)}
+.top .in{max-width:720px;margin:0 auto;display:flex;align-items:center;gap:10px;padding:10px 14px 8px}
+.top .lg{height:44px;width:auto;flex:none}
+.top .tt{flex:1;border-left:2px solid var(--acc);padding-left:10px;line-height:1.2}
+.top h1{font-size:17px;color:#0f2f50}
+.top .sub{font-size:12px;color:#939598}
+.prog{height:5px;background:#eeeded;overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:var(--acc);transition:width .3s}
+@media(max-width:600px){.top .lg{height:42px}.top h1{font-size:16px}}
+
+main{max-width:720px;margin:0 auto;padding:16px 14px 140px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 16px}
+.card+.card{margin-top:14px}
+.card h2{font-size:21px;margin-bottom:4px;color:var(--ink)}
+.card{border-top:4px solid var(--sol)}
+.muted{color:var(--mut);font-size:14px}
+.note{background:var(--zone);border-left:4px solid var(--acc);padding:10px 12px;border-radius:8px;margin-top:12px;font-size:14px}
+.req{color:var(--err)}
+.q{margin-top:18px}
+.lab{display:block;font-weight:600;margin-bottom:6px}
+input[type=text],input[type=email],input[type=tel],select{width:100%;min-height:50px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--bg)}
+.upper{text-transform:uppercase}
+.err{display:none;color:var(--err);font-size:14px;margin-top:6px}
+.bad .err{display:block}
+.bad input[type=text],.bad input[type=email],.bad input[type=tel],.bad select{border-color:var(--err)}
+.grade{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+.grade .inteiro{grid-column:1/-1}
+@media(max-width:600px){.grade{grid-template-columns:1fr}}
+
+/* documentos */
+.doc{border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;margin-top:10px;background:var(--bg)}
+.doc.feito{border-color:var(--ok)}
+.doc.bad{border-color:var(--err)}
+.doc .cab{display:flex;gap:10px;align-items:flex-start;justify-content:space-between}
+.doc .nm{font-weight:600}
+.doc .ds{font-size:13px;color:var(--mut)}
+.pill{flex:none;font-size:12px;font-weight:700;border-radius:99px;padding:2px 10px;background:var(--zone);color:#8a5a00;white-space:nowrap}
+.pill.ok{background:#dff4f8;color:#0b6f82}
+.pill.op{background:#eeeded;color:var(--mut)}
+@media (prefers-color-scheme:dark){.pill.ok{background:#12384a;color:#5fd3ea}.pill.op{background:#1d3a5a}}
+.add{display:inline-flex;align-items:center;gap:6px;margin-top:10px;min-height:44px;padding:8px 14px;border-radius:10px;border:1px dashed var(--acc);background:var(--card);color:var(--link);font-weight:600;cursor:pointer;font-size:15px}
+.add input{display:none}
+.files{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:6px}
+.files li{display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:6px 6px 6px 10px;font-size:14px}
+.files li span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.files li small{color:var(--mut);flex:none}
+.x{flex:none;border:0;background:none;color:var(--err);font-size:20px;width:36px;height:36px;border-radius:8px;cursor:pointer}
+.opts{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.opt{display:flex;gap:10px;align-items:center;padding:10px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);cursor:pointer;font-size:15px}
+.opt input{width:20px;height:20px;margin:0;accent-color:var(--acc)}
+.opt:has(input:checked){border-color:var(--acc);background:var(--zone);font-weight:600}
+.dl{font-size:14px;color:var(--link);font-weight:600}
+.termo{margin-top:10px;background:var(--card);border:1px solid var(--azul);border-radius:12px;padding:10px 12px;font-size:14px}
+.termo ol{margin:6px 0 8px;padding-left:20px}
+.baixar{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:8px 14px;border-radius:10px;background:var(--azul);color:#fff;font-weight:700;text-decoration:none}
+.salvo{font-size:13px;color:var(--mut);text-align:center;margin-top:10px}
+.check{display:flex;gap:10px;align-items:flex-start;font-size:15px;cursor:pointer}
+.check input{width:22px;height:22px;margin:2px 0 0;accent-color:var(--acc);flex:none}
+
+/* barra fixa */
+.barra{position:fixed;left:0;right:0;bottom:0;z-index:15;background:var(--card);border-top:1px solid var(--line);padding:10px 14px calc(10px + env(safe-area-inset-bottom));box-shadow:0 -4px 16px rgba(0,0,0,.06)}
+.barra .in{max-width:720px;margin:0 auto;display:flex;align-items:center;gap:12px}
+.barra .cont{flex:1;font-size:14px;color:var(--mut)}
+.barra .cont b{color:var(--ink);font-size:16px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:48px;padding:10px 18px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-weight:700;cursor:pointer}
+.btn.pri{background:var(--acc);border-color:var(--acc);color:#0f2f50}
+.btn:disabled{opacity:.55;cursor:default}
+
+/* envio / sucesso */
+.envio{text-align:center;padding:30px 10px}
+.envio .bar{height:10px;background:#eeeded;border-radius:99px;overflow:hidden;margin:16px 0 8px}
+.envio .bar i{display:block;height:100%;width:0;background:var(--acc);transition:width .3s}
+.big{width:72px;height:72px;border-radius:50%;background:var(--azul);color:#fff;display:grid;place-items:center;font-size:40px;margin:0 auto 14px}
+.big.erro{background:var(--err)}
+.msg{color:var(--err);font-size:14px;margin-top:10px}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="in">
+    <img class="lg" src="logo-hbs.png" alt="Hospital Bom Samaritano">
+    <div class="tt"><h1>Cadastro de Médicos</h1><div class="sub">Credenciamento médico</div></div>
+  </div>
+  <div class="prog"><i id="progTopo"></i></div>
+</header>
+
+<main id="tela-form">
+  <section class="card">
+    <h2>Antes de começar</h2>
+    <p class="muted" style="margin:6px 0 0">Preencha seus dados e anexe os documentos. Você pode enviar <b>foto</b> (tirada pelo celular) ou <b>PDF</b>. Se um documento tiver frente e verso, ou várias páginas, anexe todos os arquivos no mesmo item.</p>
+    <div class="note">Os itens com <span class="req">*</span> são obrigatórios. Se faltar algum, ao tocar em <b>Enviar cadastro</b> o site mostra em vermelho o que falta. Seu progresso (dados e anexos) fica salvo neste aparelho: se precisar sair, é só abrir o link de novo no mesmo celular ou computador e continuar de onde parou.</div>
+  </section>
+
+  <section class="card" id="sec-dados">
+    <h2>1. Seus dados</h2>
+    <div class="grade">
+      <div class="q inteiro" data-campo="nome">
+        <label class="lab" for="nome">Nome completo <span class="req">*</span></label>
+        <input id="nome" type="text" class="upper" autocomplete="name" placeholder="Como está no documento">
+        <div class="err">Informe o nome completo (nome e sobrenome).</div>
+      </div>
+      <div class="q" data-campo="telefone">
+        <label class="lab" for="telefone">Telefone (WhatsApp) <span class="req">*</span></label>
+        <input id="telefone" type="tel" inputmode="numeric" autocomplete="tel" placeholder="(00) 00000-0000">
+        <div class="err">Informe um telefone com DDD.</div>
+      </div>
+      <div class="q" data-campo="email">
+        <label class="lab" for="email">E-mail <span class="req">*</span></label>
+        <input id="email" type="email" autocomplete="email" placeholder="nome@exemplo.com">
+        <div class="err">Informe um e-mail válido.</div>
+      </div>
+      <div class="q inteiro" data-campo="estadoCivil">
+        <label class="lab" for="estadoCivil">Estado civil <span class="req">*</span></label>
+        <select id="estadoCivil">
+          <option value="">Selecione…</option>
+          <option>Solteiro(a)</option><option>Casado(a)</option><option>União estável</option>
+          <option>Divorciado(a)</option><option>Separado(a)</option><option>Viúvo(a)</option>
+        </select>
+        <div class="err">Selecione o estado civil.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>2. Documentos</h2>
+    <p class="muted" style="margin:4px 0 0">Formatos aceitos: PDF, JPG ou PNG, até 10 MB por arquivo.</p>
+    <div id="docs"></div>
+  </section>
+
+  <section class="card" data-campo="aceite" id="sec-aceite">
+    <label class="check"><input type="checkbox" id="aceite"> <span>Declaro que as informações e os documentos enviados são verdadeiros e autorizo seu uso para fins de cadastro e credenciamento. <span class="req">*</span></span></label>
+    <div class="err">É preciso marcar a declaração para enviar.</div>
+  </section>
+</main>
+
+<main id="tela-envio" hidden>
+  <section class="card envio" id="envio-box">
+    <h2 id="envio-tit">Enviando seu cadastro…</h2>
+    <p class="muted" id="envio-sub">Não feche esta página.</p>
+    <div class="bar"><i id="envio-bar"></i></div>
+    <p class="muted" id="envio-txt"></p>
+  </section>
+</main>
+
+<div class="barra" id="barra">
+  <div class="in">
+    <div class="cont" id="contador"></div>
+    <button class="btn pri" id="enviar" type="button">Enviar cadastro</button>
+  </div>
+</div>
+
+<script>
+// ======== CONFIGURAÇÃO ========
+// Cole aqui o link /exec do Apps Script depois de implantar
+var API='https://script.google.com/macros/s/AKfycbxOITV5oF-Wt1uX4shcrt288XbL3s4sZYdbqM8jsld8LWiZF9JrXSxwlPXa6WrxP0FgwA/exec';
+var MAX_MB=10;
+
+// Lista de documentos. obrig: true = obrigatório. antihbs: item com escolha exame/termo.
+var DOCS=[
+  {id:'curriculo',  nome:'Currículo', obrig:true},
+  {id:'rg_cpf',     nome:'RG e CPF', obrig:true, ds:'Frente e verso. Se a CNH tiver os dois números, pode enviar a CNH.'},
+  {id:'crm',        nome:'Certidão de inscrição do CRM', obrig:true, ds:'Atualizada.'},
+  {id:'endereco',   nome:'Comprovante de endereço', obrig:true},
+  {id:'pis',        nome:'PIS', obrig:true},
+  {id:'titulo',     nome:'Título de eleitor', obrig:true},
+  {id:'conta_pj',   nome:'Conta bancária PJ', obrig:true, ds:'Comprovante com banco, agência e conta da empresa.'},
+  {id:'vacina',     nome:'Cartão de vacina', obrig:true, ds:'Atualizado.'},
+  {id:'antihbs',    nome:'Exame anti-HBs ou termo de recusa', obrig:true, antihbs:true, ds:'Envie o resultado do exame ou, se não tiver, o termo de recusa assinado.'},
+  {id:'sus',        nome:'Cartão do SUS', obrig:true},
+  {id:'diploma',    nome:'Diploma', obrig:true},
+  {id:'especialidade', nome:'Comprovante de especialidade', obrig:false, ds:'Caso tenha: certidão de registro de especialidade emitida pelo CRM, com o número do RQE.'},
+  {id:'contrato',   nome:'Contrato social e alterações', obrig:false, ds:'Caso tenha.'},
+  {id:'cnpj',       nome:'Cartão CNPJ', obrig:true},
+  {id:'alvara',     nome:'Alvará de licença', obrig:true},
+  {id:'certidoes',  nome:'Certidões negativas Municipal e Federal', obrig:true, ds:'Envie as duas certidões.'}
+];
+// Link do termo de recusa para download (opcional). Deixe '' para não mostrar.
+var LINK_TERMO='termo-recusa-anti-hbs.pdf';
+
+// ======== ESTADO ========
+var ARQ={};       // id do doc -> [File]
+var ANTIHBS='';   // 'exame' | 'termo'
+var tentou=false;
+DOCS.forEach(function(d){ARQ[d.id]=[]});
+
+function $(id){return document.getElementById(id)}
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function tam(b){return b>1048576?(b/1048576).toFixed(1).replace('.',',')+' MB':Math.max(1,Math.round(b/1024))+' KB'}
+
+// ======== MONTA OS DOCUMENTOS ========
+function montaDocs(){
+  $('docs').innerHTML=DOCS.map(function(d,i){
+    var extra='';
+    if(d.antihbs){
+      extra='<div class="opts" role="radiogroup" aria-label="Qual documento vai enviar">'+
+        '<label class="opt"><input type="radio" name="antihbs" value="exame"> Exame anti-HBs</label>'+
+        '<label class="opt"><input type="radio" name="antihbs" value="termo"> Termo de recusa</label></div>'+
+        (LINK_TERMO?'<div class="termo" id="termo-box" hidden><b>Como enviar o termo de recusa:</b><ol><li>Baixe o termo no botão abaixo.</li><li>Imprima, preencha e assine (ou assine digitalmente pelo gov.br).</li><li>Volte aqui e anexe o termo <b>assinado</b> neste item.</li></ol><a class="baixar" href="'+esc(LINK_TERMO)+'" download="Termo de recusa anti-HBs.pdf" target="_blank" rel="noopener">⬇ Baixar termo de recusa</a><div class="muted" style="margin-top:6px">Pode sair desta página para assinar: seu progresso fica salvo neste aparelho.</div></div>':'');
+    }
+    return '<div class="doc" id="doc-'+d.id+'">'+
+      '<div class="cab"><div><div class="nm">'+(i+1)+'. '+esc(d.nome)+(d.obrig?' <span class="req">*</span>':'')+'</div>'+
+      (d.ds?'<div class="ds">'+esc(d.ds)+'</div>':'')+'</div><span class="pill" id="pill-'+d.id+'"></span></div>'+
+      extra+
+      '<ul class="files" id="files-'+d.id+'"></ul>'+
+      '<label class="add"><input type="file" multiple accept="application/pdf,image/jpeg,image/png,image/heic,image/heif" data-doc="'+d.id+'">＋ Anexar arquivo</label>'+
+      '<div class="err" id="err-'+d.id+'">Anexe este documento.</div>'+
+    '</div>';
+  }).join('');
+  document.querySelectorAll('input[type=file]').forEach(function(inp){
+    inp.addEventListener('change',function(){
+      var id=inp.dataset.doc, grandes=[];
+      var novos=[];
+      Array.prototype.forEach.call(inp.files,function(f){
+        if(f.size>MAX_MB*1048576){grandes.push(f.name);return}
+        var it={k:null,f:f}; ARQ[id].push(it); novos.push(it);
+      });
+      inp.value='';
+      if(grandes.length)alert('Arquivo maior que '+MAX_MB+' MB não foi anexado:\n'+grandes.join('\n')+'\n\nSe for foto, tente tirar de novo; se for PDF, reduza o tamanho.');
+      atualiza();
+      novos.forEach(function(it){dbGuarda(id,it)});
+    });
+  });
+  document.querySelectorAll('input[name=antihbs]').forEach(function(r){
+    r.checked=(r.value===ANTIHBS);
+    r.addEventListener('change',function(){ANTIHBS=r.value;atualiza()});
+  });
+}
+
+function desenhaArquivos(id){
+  $('files-'+id).innerHTML=ARQ[id].map(function(it,k){
+    var f=it.f;
+    return '<li><span>'+esc(f.name)+'</span><small>'+tam(f.size)+'</small><button class="x" type="button" aria-label="Remover '+esc(f.name)+'" data-doc="'+id+'" data-k="'+k+'">×</button></li>';
+  }).join('');
+}
+document.addEventListener('click',function(e){
+  var b=e.target.closest('.x'); if(!b)return;
+  var it=ARQ[b.dataset.doc].splice(+b.dataset.k,1)[0]; if(it)dbApaga(it.k); atualiza();
+});
+
+// ======== VALIDAÇÃO ========
+function validaCampo(c){
+  var v=($(c)||{}).value||'';
+  if(c==='nome')return v.trim().split(/\s+/).length>=2 && v.trim().length>=5;
+  if(c==='telefone')return v.replace(/\D/g,'').length>=10;
+  if(c==='email')return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim());
+  if(c==='estadoCivil')return !!v;
+  if(c==='aceite')return $('aceite').checked;
+  return true;
+}
+function docOk(d){
+  if(!d.obrig)return true;
+  if(d.antihbs&&!ANTIHBS)return false;
+  return ARQ[d.id].length>0;
+}
+var CAMPOS=['nome','telefone','email','estadoCivil'];
+
+function atualiza(){
+  var total=0,feitos=0;
+  CAMPOS.forEach(function(c){
+    total++; var ok=validaCampo(c); if(ok)feitos++;
+    document.querySelector('[data-campo='+c+']').classList.toggle('bad',tentou&&!ok);
+  });
+  DOCS.forEach(function(d){
+    desenhaArquivos(d.id);
+    var tem=ARQ[d.id].length>0, ok=docOk(d), p=$('pill-'+d.id), box=$('doc-'+d.id);
+    if(d.obrig){total++; if(ok)feitos++;}
+    p.className='pill'+(tem&&ok?' ok':(!d.obrig?' op':''));
+    p.textContent=tem&&ok?'✓ '+ARQ[d.id].length+(ARQ[d.id].length>1?' arquivos':' arquivo'):(!d.obrig?(tem?ARQ[d.id].length+' arquivo(s)':'Opcional'):(d.antihbs&&tem&&!ANTIHBS?'Escolha o tipo':'Pendente'));
+    box.classList.toggle('feito',tem&&ok);
+    box.classList.toggle('bad',tentou&&!ok);
+    $('err-'+d.id).textContent=(d.antihbs&&!ANTIHBS)?'Escolha se é o exame ou o termo de recusa e anexe o arquivo.':'Anexe este documento.';
+    $('err-'+d.id).style.display=(tentou&&!ok)?'block':'none';
+  });
+  var tb=$('termo-box'); if(tb)tb.hidden=(ANTIHBS!=='termo');
+  total++; var ac=validaCampo('aceite'); if(ac)feitos++;
+  $('sec-aceite').classList.toggle('bad',tentou&&!ac);
+  var falta=total-feitos;
+  $('progTopo').style.width=Math.round(feitos/total*100)+'%';
+  $('contador').innerHTML=falta?'<b>'+feitos+' de '+total+'</b> itens obrigatórios<br>Faltam '+falta:'<b>Tudo pronto!</b><br>Pode enviar';
+  salvaRascunho();
+  return falta;
+}
+
+// máscara de telefone
+$('telefone').addEventListener('input',function(){
+  var d=this.value.replace(/\D/g,'').slice(0,11),r=d;
+  if(d.length>2)r='('+d.slice(0,2)+') '+d.slice(2);
+  if(d.length>7)r='('+d.slice(0,2)+') '+d.slice(2,d.length-4)+'-'+d.slice(-4);
+  this.value=r;
+});
+CAMPOS.concat(['aceite']).forEach(function(c){$(c).addEventListener('input',atualiza);$(c).addEventListener('change',atualiza)});
+
+// rascunho dos campos escritos
+function salvaRascunho(){try{localStorage.setItem('cadmed',JSON.stringify({nome:$('nome').value,telefone:$('telefone').value,email:$('email').value,estadoCivil:$('estadoCivil').value,antihbs:ANTIHBS,aceite:$('aceite').checked}))}catch(e){}}
+function leRascunho(){try{var r=JSON.parse(localStorage.getItem('cadmed')||'null');if(r){CAMPOS.forEach(function(c){if(r[c])$(c).value=r[c]});ANTIHBS=r.antihbs||'';$('aceite').checked=!!r.aceite}}catch(e){}}
+
+// ======== ANEXOS SALVOS NO APARELHO (IndexedDB) ========
+var DB=null;
+function dbAbre(){
+  return new Promise(function(ok){
+    try{
+      var rq=indexedDB.open('cadmed',1);
+      rq.onupgradeneeded=function(){rq.result.createObjectStore('arq',{keyPath:'k',autoIncrement:true})};
+      rq.onsuccess=function(){DB=rq.result;ok()};
+      rq.onerror=function(){ok()};
+    }catch(e){ok()}
+  });
+}
+function dbGuarda(doc,it){
+  if(!DB)return;
+  try{
+    var tx=DB.transaction('arq','readwrite');
+    var rq=tx.objectStore('arq').add({doc:doc,nome:it.f.name,tipo:it.f.type,quando:it.f.lastModified||Date.now(),blob:it.f});
+    rq.onsuccess=function(){it.k=rq.result};
+  }catch(e){}
+}
+function dbApaga(k){if(!DB||k==null)return;try{DB.transaction('arq','readwrite').objectStore('arq').delete(k)}catch(e){}}
+function dbLimpa(){if(!DB)return;try{DB.transaction('arq','readwrite').objectStore('arq').clear()}catch(e){}}
+function dbCarrega(){
+  return new Promise(function(ok){
+    if(!DB)return ok(0);
+    try{
+      var rq=DB.transaction('arq','readonly').objectStore('arq').getAll();
+      rq.onsuccess=function(){
+        (rq.result||[]).forEach(function(r){
+          if(!ARQ[r.doc])return;
+          var f;try{f=new File([r.blob],r.nome,{type:r.tipo,lastModified:r.quando})}catch(e){f=r.blob;f.name=r.nome}
+          ARQ[r.doc].push({k:r.k,f:f});
+        });
+        ok((rq.result||[]).length);
+      };
+      rq.onerror=function(){ok(0)};
+    }catch(e){ok(0)}
+  });
+}
+
+// ======== ENVIO ========
+function post(corpo){
+  return fetch(API,{method:'POST',credentials:'omit',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(corpo)})
+    .then(function(r){return r.json()})
+    .then(function(j){if(!j.ok)throw new Error(j.erro||'Erro no servidor');return j});
+}
+// fotos grandes do celular são reduzidas antes de enviar (PDF vai como está)
+function preparaArquivo(f){
+  return new Promise(function(ok,falha){
+    var ehImg=/^image\/(jpeg|png)$/.test(f.type);
+    var rd=new FileReader();
+    rd.onerror=function(){falha(new Error('Não consegui ler o arquivo '+f.name))};
+    rd.onload=function(){
+      if(!ehImg||f.size<1.5*1048576){ok({mime:f.type||'application/octet-stream',nome:f.name,b64:rd.result.split(',')[1]});return}
+      var im=new Image();
+      im.onload=function(){
+        var M=2200,w=im.width,h=im.height,s=Math.min(1,M/Math.max(w,h));
+        var c=document.createElement('canvas');c.width=Math.round(w*s);c.height=Math.round(h*s);
+        c.getContext('2d').drawImage(im,0,0,c.width,c.height);
+        ok({mime:'image/jpeg',nome:f.name.replace(/\.\w+$/,'')+'.jpg',b64:c.toDataURL('image/jpeg',0.85).split(',')[1]});
+      };
+      im.onerror=function(){ok({mime:f.type,nome:f.name,b64:rd.result.split(',')[1]})};
+      im.src=rd.result;
+    };
+    rd.readAsDataURL(f);
+  });
+}
+
+$('enviar').addEventListener('click',function(){
+  tentou=true;
+  if(atualiza()>0){
+    var p=document.querySelector('.bad');
+    if(p)p.scrollIntoView({behavior:'smooth',block:'center'});
+    return;
+  }
+  enviar();
+});
+
+function enviar(){
+  var fila=[];
+  DOCS.forEach(function(d){ARQ[d.id].forEach(function(it){fila.push({doc:d,f:it.f})})});
+  var passos=fila.length+2, feito=0, sess;
+  function passo(t){feito++;$('envio-bar').style.width=Math.round(feito/passos*100)+'%';$('envio-txt').textContent=t||''}
+  $('tela-form').hidden=true;$('barra').hidden=true;$('tela-envio').hidden=false;window.scrollTo(0,0);
+  $('envio-txt').textContent='Criando sua pasta…';
+  var dados={nome:$('nome').value.trim().toUpperCase().replace(/\s+/g,' '),telefone:$('telefone').value,email:$('email').value.trim(),estadoCivil:$('estadoCivil').value,antiHbs:ANTIHBS==='termo'?'Termo de recusa':'Exame anti-HBs'};
+  post({acao:'iniciar',dados:dados}).then(function(j){
+    sess=j; passo('Pasta criada');
+    var i=0;
+    function proximo(){
+      if(i>=fila.length)return Promise.resolve();
+      var it=fila[i++];
+      $('envio-txt').textContent='Enviando '+i+' de '+fila.length+': '+it.doc.nome;
+      return preparaArquivo(it.f).then(function(a){
+        var tentativa=0;
+        function manda(){
+          return post({acao:'arquivo',id:sess.id,token:sess.token,doc:it.doc.id,nome:a.nome,mime:a.mime,dados:a.b64})
+            .catch(function(e){if(++tentativa<3)return manda();throw e});
+        }
+        return manda();
+      }).then(function(){passo();return proximo()});
+    }
+    return proximo();
+  }).then(function(){
+    $('envio-txt').textContent='Finalizando…';
+    return post({acao:'concluir',id:sess.id,token:sess.token});
+  }).then(function(j){
+    passo();
+    try{localStorage.removeItem('cadmed')}catch(e){}
+    dbLimpa();
+    $('envio-box').innerHTML='<div class="big">✓</div><h2>Cadastro enviado!</h2><p class="muted">Recebemos seus dados e '+fila.length+' arquivo(s). O setor responsável vai conferir a documentação e entrar em contato se faltar algo.</p><p class="muted">Protocolo: <b>'+esc(j.protocolo||'')+'</b></p>';
+  }).catch(function(e){
+    $('envio-box').innerHTML='<div class="big erro">!</div><h2>Não foi possível concluir o envio</h2><p class="muted">'+esc(e.message||e)+'</p><p class="muted">Verifique a internet e tente de novo. Seus dados e anexos continuam salvos.</p><button class="btn pri" type="button" id="voltar" style="margin-top:10px">Voltar e tentar de novo</button>';
+    $('voltar').onclick=function(){$('tela-envio').hidden=true;$('tela-form').hidden=false;$('barra').hidden=false;$('envio-box').innerHTML='<h2 id="envio-tit">Enviando seu cadastro…</h2><p class="muted" id="envio-sub">Não feche esta página.</p><div class="bar"><i id="envio-bar"></i></div><p class="muted" id="envio-txt"></p>'};
+  });
+}
+
+leRascunho();
+montaDocs();
+atualiza();
+dbAbre().then(dbCarrega).then(function(n){
+  atualiza();
+  if(n||$('nome').value){
+    var av=document.createElement('div');av.className='note';av.style.marginTop='0';av.style.marginBottom='14px';
+    av.innerHTML='<b>Bem-vindo de volta!</b> Seu progresso foi recuperado'+(n?' ('+n+' arquivo'+(n>1?'s':'')+' anexado'+(n>1?'s':'')+')':'')+'. Continue de onde parou.';
+    $('tela-form').insertBefore(av,$('tela-form').firstChild);
+  }
+});
+</script>
+</body>
+</html>
