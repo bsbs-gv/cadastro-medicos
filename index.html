@@ -93,6 +93,44 @@ input[type=text],input[type=email],input[type=tel],select{width:100%;min-height:
 .big{width:72px;height:72px;border-radius:50%;background:var(--azul);color:#fff;display:grid;place-items:center;font-size:40px;margin:0 auto 14px}
 .big.erro{background:var(--err)}
 .msg{color:var(--err);font-size:14px;margin-top:10px}
+/* abas */
+.abas{max-width:720px;margin:0 auto;display:flex;gap:4px;padding:0 10px}
+.aba{flex:1;border:0;background:none;padding:10px 6px 9px;font-weight:700;font-size:14px;color:#656263;border-bottom:3px solid transparent;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;min-height:44px}
+.aba[aria-selected=true]{color:#0f2f50;border-bottom-color:var(--acc)}
+.aba svg{width:18px;height:18px;flex:none}
+@media(max-width:420px){.aba{font-size:13px;gap:4px}.aba svg{display:none}}
+.tela[hidden]{display:none!important}
+textarea{width:100%;min-height:80px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--bg);font:inherit;color:inherit;resize:vertical}
+input[type=password]{width:100%;min-height:50px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--bg)}
+.acoes{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.btn.azul{background:var(--azul);border-color:var(--azul);color:#fff}
+.btn.verm{background:var(--card);border-color:var(--err);color:var(--err)}
+.btn.peq{min-height:40px;padding:6px 12px;font-size:14px}
+.status{display:inline-block;font-size:12px;font-weight:800;border-radius:99px;padding:3px 10px;white-space:nowrap}
+.s-ag{background:#fff4dc;color:#8a5a00}.s-ap{background:#dff4f8;color:#0b6f82}.s-re{background:#fde7ea;color:#a4102a}.s-fi{background:#e2f3ea;color:#11683f}
+@media (prefers-color-scheme:dark){.s-ag{background:#3a2a10;color:#ffd886}.s-ap{background:#12384a;color:#5fd3ea}.s-re{background:#4a1520;color:#ff9aac}.s-fi{background:#123a26;color:#7fe0ad}}
+.resultado{margin-top:14px}
+.passos{margin:10px 0 0;padding-left:20px}
+.passos li{margin:4px 0}
+.downloads{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+@media(max-width:600px){.downloads{grid-template-columns:1fr}}
+.dlcard{display:flex;gap:10px;align-items:center;padding:12px;border:1.5px solid var(--line);border-radius:12px;text-decoration:none;color:var(--ink);background:var(--bg)}
+.dlcard b{display:block;font-size:15px}.dlcard small{color:var(--mut)}
+.dlcard .ic{flex:none;width:40px;height:40px;border-radius:10px;display:grid;place-items:center;background:var(--azul);color:#fff;font-weight:800}
+.dlcard.mod .ic{background:var(--acc);color:#0f2f50}
+.filtros{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0 4px}
+.chip{border:1.5px solid var(--line);background:var(--card);border-radius:99px;padding:6px 12px;font-size:13px;font-weight:700;cursor:pointer;min-height:36px;color:var(--ink)}
+.chip[aria-pressed=true]{border-color:var(--acc);background:var(--zone)}
+.item{border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-top:10px;background:var(--bg)}
+.item .top2{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.item .nm{font-weight:700;font-size:16px}
+.item .top2>div{flex:1;min-width:0}
+.item .top2 .status{flex:none;max-width:42%;white-space:normal;text-align:center;line-height:1.25}
+.item .meta{font-size:13px;color:var(--mut);margin-top:2px}
+.item .obs{font-size:13px;margin-top:8px;padding:8px 10px;border-radius:8px;background:var(--card);border:1px solid var(--line)}
+.cab-gestor{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.vazio{text-align:center;color:var(--mut);padding:24px 8px}
+
 </style>
 </head>
 <body>
@@ -101,10 +139,15 @@ input[type=text],input[type=email],input[type=tel],select{width:100%;min-height:
     <img class="lg" src="logo-hbs.png" alt="Hospital Bom Samaritano">
     <div class="tt"><h1>Cadastro de Médicos</h1><div class="sub">Credenciamento médico</div></div>
   </div>
-  <div class="prog"><i id="progTopo"></i></div>
+  <nav class="abas" role="tablist" aria-label="Seções">
+    <button class="aba" role="tab" id="aba-cadastro" data-tela="cadastro"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M12 18v-6M9 15h6"/></svg>Cadastro</button>
+    <button class="aba" role="tab" id="aba-consultar" data-tela="consultar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>Consultar</button>
+    <button class="aba" role="tab" id="aba-gestor" data-tela="gestor"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Gestor</button>
+  </nav>
+  <div class="prog" id="progWrap"><i id="progTopo"></i></div>
 </header>
 
-<main id="tela-form">
+<main id="tela-form" class="tela-cad">
   <section class="card">
     <h2>Antes de começar</h2>
     <p class="muted" style="margin:6px 0 0">Preencha seus dados e anexe os documentos. Você pode enviar <b>foto</b> (tirada pelo celular) ou <b>PDF</b>. Se um documento tiver frente e verso, ou várias páginas, anexe todos os arquivos no mesmo item.</p>
@@ -153,12 +196,60 @@ input[type=text],input[type=email],input[type=tel],select{width:100%;min-height:
   </section>
 </main>
 
-<main id="tela-envio" hidden>
+<main id="tela-envio" class="tela-cad" hidden>
   <section class="card envio" id="envio-box">
     <h2 id="envio-tit">Enviando seu cadastro…</h2>
     <p class="muted" id="envio-sub">Não feche esta página.</p>
     <div class="bar"><i id="envio-bar"></i></div>
     <p class="muted" id="envio-txt"></p>
+  </section>
+</main>
+
+
+<main id="tela-consultar" class="tela" hidden>
+  <section class="card">
+    <h2>Consultar meu cadastro</h2>
+    <p class="muted" style="margin:6px 0 0">Digite o <b>nome completo</b> e o <b>telefone</b> exatamente como você informou no cadastro.</p>
+    <div class="q" data-campo="cnome">
+      <label class="lab" for="cnome">Nome completo</label>
+      <input id="cnome" type="text" class="upper" autocomplete="name">
+    </div>
+    <div class="q">
+      <label class="lab" for="ctel">Telefone (WhatsApp)</label>
+      <input id="ctel" type="tel" inputmode="numeric" autocomplete="tel" placeholder="(00) 00000-0000">
+    </div>
+    <div class="acoes"><button class="btn pri" type="button" id="btnConsultar">Consultar</button></div>
+    <div class="msg" id="cmsg" role="alert"></div>
+  </section>
+  <div id="cres" class="resultado" aria-live="polite"></div>
+</main>
+
+<main id="tela-gestor" class="tela" hidden>
+  <section class="card" id="g-login">
+    <h2>Acesso do gestor</h2>
+    <p class="muted" style="margin:6px 0 0">Área restrita da COREME para aprovar os cadastros.</p>
+    <div class="q"><label class="lab" for="guser">Usuário</label><input id="guser" type="text" autocomplete="username" autocapitalize="none"></div>
+    <div class="q"><label class="lab" for="gsenha">Senha</label><input id="gsenha" type="password" autocomplete="current-password"></div>
+    <div class="acoes"><button class="btn pri" type="button" id="btnEntrar">Entrar</button></div>
+    <div class="msg" id="gmsg" role="alert"></div>
+  </section>
+  <section class="card" id="g-troca" hidden>
+    <h2 id="g-troca-tit">Crie sua senha</h2>
+    <p class="muted" style="margin:6px 0 0" id="g-troca-sub">Este é o seu primeiro acesso. Crie uma senha só sua, com pelo menos 6 caracteres.</p>
+    <div class="q" id="g-atual-box" hidden><label class="lab" for="gatual">Senha atual</label><input id="gatual" type="password" autocomplete="current-password"></div>
+    <div class="q"><label class="lab" for="gnova">Nova senha</label><input id="gnova" type="password" autocomplete="new-password"></div>
+    <div class="q"><label class="lab" for="gnova2">Repita a nova senha</label><input id="gnova2" type="password" autocomplete="new-password"></div>
+    <div class="acoes"><button class="btn pri" type="button" id="btnSalvarSenha">Salvar senha</button><button class="btn" type="button" id="btnCancelarSenha" hidden>Cancelar</button></div>
+    <div class="msg" id="tmsg" role="alert"></div>
+  </section>
+  <section class="card" id="g-painel" hidden>
+    <div class="cab-gestor">
+      <div><h2>Cadastros recebidos</h2><div class="muted" id="g-quem"></div></div>
+      <div class="acoes" style="margin:0"><button class="btn peq" type="button" id="btnAtualizar">Atualizar</button><button class="btn peq" type="button" id="btnMudarSenha">Trocar senha</button><button class="btn peq" type="button" id="btnSair">Sair</button></div>
+    </div>
+    <div class="q" style="margin-top:12px"><input id="gbusca" type="text" placeholder="Buscar por nome ou protocolo"></div>
+    <div class="filtros" id="gfiltros"></div>
+    <div id="glista"></div>
   </section>
 </main>
 
@@ -189,7 +280,7 @@ var DOCS=[
   {id:'sus',        nome:'Cartão do SUS', obrig:true},
   {id:'diploma',    nome:'Diploma', obrig:true},
   {id:'especialidade', nome:'Comprovante de especialidade', obrig:false, ds:'Caso tenha: certidão de registro de especialidade emitida pelo CRM, com o número do RQE.'},
-  {id:'contrato',   nome:'Contrato social e alterações', obrig:false, ds:'Caso tenha.'},
+  {id:'contrato',   nome:'Contrato social e alterações', obrig:true, ds:'Contrato social e todas as alterações contratuais.'},
   {id:'cnpj',       nome:'Cartão CNPJ', obrig:true},
   {id:'alvara',     nome:'Alvará de licença', obrig:true},
   {id:'certidoes',  nome:'Certidões negativas Municipal e Federal', obrig:true, ds:'Envie as duas certidões.'}
@@ -397,7 +488,7 @@ function enviar(){
   DOCS.forEach(function(d){ARQ[d.id].forEach(function(it){fila.push({doc:d,f:it.f})})});
   var passos=fila.length+2, feito=0, sess;
   function passo(t){feito++;$('envio-bar').style.width=Math.round(feito/passos*100)+'%';$('envio-txt').textContent=t||''}
-  $('tela-form').hidden=true;$('barra').hidden=true;$('tela-envio').hidden=false;window.scrollTo(0,0);
+  $('tela-form').hidden=true;$('barra').hidden=true;$('tela-envio').hidden=false;$('tela-envio').dataset.ativo='1';window.scrollTo(0,0);
   $('envio-txt').textContent='Criando sua pasta…';
   var dados={nome:$('nome').value.trim().toUpperCase().replace(/\s+/g,' '),telefone:$('telefone').value,email:$('email').value.trim(),estadoCivil:$('estadoCivil').value,antiHbs:ANTIHBS==='termo'?'Termo de recusa':'Exame anti-HBs'};
   post({acao:'iniciar',dados:dados}).then(function(j){
@@ -422,14 +513,184 @@ function enviar(){
     return post({acao:'concluir',id:sess.id,token:sess.token});
   }).then(function(j){
     passo();
-    try{localStorage.removeItem('cadmed')}catch(e){}
-    dbLimpa();
-    $('envio-box').innerHTML='<div class="big">✓</div><h2>Cadastro enviado!</h2><p class="muted">Recebemos seus dados e '+fila.length+' arquivo(s). O setor responsável vai conferir a documentação e entrar em contato se faltar algo.</p><p class="muted">Protocolo: <b>'+esc(j.protocolo||'')+'</b></p>';
+    try{localStorage.removeItem('cadmed');localStorage.setItem('cadmed_consulta',JSON.stringify({nome:dados.nome,tel:dados.telefone}))}catch(e){}
+    dbLimpa(); cadEnviado=true;
+    $('envio-box').innerHTML='<div class="big">✓</div><h2>Cadastro enviado!</h2><p class="muted">Recebemos seus dados e '+fila.length+' arquivo(s). O setor responsável vai conferir a documentação e entrar em contato se faltar algo.</p><p class="muted">Protocolo: <b>'+esc(j.protocolo||'')+'</b></p><div class="note" style="text-align:left">A COREME vai analisar seus documentos. Acompanhe pela aba <b>Consultar</b>: quando o cadastro for aprovado, você vai baixar a ficha do CNES, preencher, assinar e enviar por lá.</div><div class="acoes" style="justify-content:center"><a class="btn pri" href="#consultar">Acompanhar meu cadastro</a></div>';
   }).catch(function(e){
     $('envio-box').innerHTML='<div class="big erro">!</div><h2>Não foi possível concluir o envio</h2><p class="muted">'+esc(e.message||e)+'</p><p class="muted">Verifique a internet e tente de novo. Seus dados e anexos continuam salvos.</p><button class="btn pri" type="button" id="voltar" style="margin-top:10px">Voltar e tentar de novo</button>';
-    $('voltar').onclick=function(){$('tela-envio').hidden=true;$('tela-form').hidden=false;$('barra').hidden=false;$('envio-box').innerHTML='<h2 id="envio-tit">Enviando seu cadastro…</h2><p class="muted" id="envio-sub">Não feche esta página.</p><div class="bar"><i id="envio-bar"></i></div><p class="muted" id="envio-txt"></p>'};
+    $('voltar').onclick=function(){$('tela-envio').hidden=true;$('tela-envio').dataset.ativo='0';$('tela-form').hidden=false;$('barra').hidden=false;$('envio-box').innerHTML='<h2 id="envio-tit">Enviando seu cadastro…</h2><p class="muted" id="envio-sub">Não feche esta página.</p><div class="bar"><i id="envio-bar"></i></div><p class="muted" id="envio-txt"></p>'};
   });
 }
+
+
+// ======== ABAS ========
+var cadEnviado=false;
+function mostraTela(t){
+  if(['cadastro','consultar','gestor'].indexOf(t)<0)t='cadastro';
+  document.querySelectorAll('.aba').forEach(function(a){a.setAttribute('aria-selected',a.dataset.tela===t?'true':'false')});
+  var cad=t==='cadastro';
+  document.querySelectorAll('.tela-cad').forEach(function(m){m.hidden=true});
+  if(cad){ if($('tela-envio').dataset.ativo==='1'){$('tela-envio').hidden=false}else{$('tela-form').hidden=false} }
+  $('barra').hidden=!(cad&&!$('tela-form').hidden);
+  $('progWrap').hidden=!cad;
+  $('tela-consultar').hidden=t!=='consultar';
+  $('tela-gestor').hidden=t!=='gestor';
+  if(t==='consultar')abreConsulta();
+  if(t==='gestor')abreGestor();
+  window.scrollTo(0,0);
+}
+document.querySelectorAll('.aba').forEach(function(a){a.addEventListener('click',function(){
+  if(location.hash==='#'+a.dataset.tela)mostraTela(a.dataset.tela);else location.hash=a.dataset.tela;
+})});
+window.addEventListener('hashchange',function(){mostraTela(location.hash.slice(1))});
+
+function mascaraTel(el){el.addEventListener('input',function(){
+  var d=this.value.replace(/\D/g,'').slice(0,11),r=d;
+  if(d.length>2)r='('+d.slice(0,2)+') '+d.slice(2);
+  if(d.length>7)r='('+d.slice(0,2)+') '+d.slice(2,d.length-4)+'-'+d.slice(-4);
+  this.value=r;
+})}
+function classeSit(s){return s==='Aprovado'?'s-ap':s==='Reprovado'?'s-re':s==='Ficha assinada recebida'?'s-fi':'s-ag'}
+
+// ======== CONSULTAR ========
+var CONSULTA=null;
+mascaraTel($('ctel'));
+function abreConsulta(){
+  if(!$('cnome').value){try{var c=JSON.parse(localStorage.getItem('cadmed_consulta')||'null');if(c){$('cnome').value=c.nome;$('ctel').value=c.tel}}catch(e){}}
+}
+$('btnConsultar').addEventListener('click',consultar);
+$('ctel').addEventListener('keydown',function(e){if(e.key==='Enter')consultar()});
+function consultar(){
+  var nome=$('cnome').value.trim(), tel=$('ctel').value;
+  $('cmsg').textContent='';
+  if(nome.split(/\s+/).length<2){$('cmsg').textContent='Digite o nome completo.';return}
+  if(tel.replace(/\D/g,'').length<10){$('cmsg').textContent='Digite o telefone com DDD.';return}
+  var b=$('btnConsultar'); b.disabled=true; b.textContent='Consultando…';
+  post({acao:'consultar',nome:nome,telefone:tel}).then(function(j){
+    CONSULTA={nome:nome,tel:tel};
+    try{localStorage.setItem('cadmed_consulta',JSON.stringify({nome:nome,tel:tel}))}catch(e){}
+    desenhaConsulta(j);
+  }).catch(function(e){$('cmsg').textContent=e.message}).then(function(){b.disabled=false;b.textContent='Consultar'});
+}
+function desenhaConsulta(j){
+  var h='';
+  if(!j.encontrado){
+    h='<section class="card"><h2>Cadastro não encontrado</h2><p class="muted">Confira se o nome completo e o telefone estão iguais aos que você usou no cadastro. Se ainda não fez o cadastro, vá para a aba <a href="#cadastro">Cadastro</a>.</p></section>';
+  } else {
+    h='<section class="card"><div class="item" style="margin:0;background:var(--card);border:0;padding:0"><div class="top2"><div><div class="nm">'+esc(j.nome)+'</div><div class="meta">Protocolo '+esc(j.protocolo)+' · enviado em '+esc(j.enviadoEm)+'</div></div><span class="status '+classeSit(j.situacao)+'">'+esc(j.situacao)+'</span></div></div>';
+    if(j.situacao==='Aguardando aprovação'){
+      h+='<p class="muted" style="margin-top:12px">Seus documentos estão em análise pela COREME. Volte aqui depois para ver se o cadastro foi aprovado.</p>';
+    } else if(j.situacao==='Reprovado'){
+      h+='<div class="note" style="border-left-color:var(--err)"><b>Motivo:</b> '+esc(j.motivo||'não informado')+'</div><p class="muted">Corrija o que foi pedido e faça um novo envio pela aba <a href="#cadastro">Cadastro</a>, usando o mesmo nome e telefone.</p>';
+    } else {
+      h+=(j.fichaEnviada?'<div class="note" style="border-left-color:#11683f"><b>Ficha recebida em '+esc(j.fichaEm)+'.</b> Se precisar, você pode enviar outra página ou uma versão corrigida abaixo.</div>':'<div class="note" style="border-left-color:var(--azul)"><b>Seu cadastro foi aprovado!</b> Agora falta a ficha do CNES.</div>')+
+      '<ol class="passos"><li>Baixe a <b>ficha oficial</b> (Fichas 20 e 21).</li><li>Use o <b>modelo</b> para ver quais campos preencher: todos os <b>grifados em amarelo</b>.</li><li>Preencha a ficha oficial, <b>assine</b> nas duas páginas e envie abaixo (foto ou PDF).</li></ol>'+
+      '<div class="downloads"><a class="dlcard" href="ficha-cnes-profissional.pdf" download="Ficha CNES - Fichas 20 e 21.pdf" target="_blank" rel="noopener"><span class="ic">PDF</span><span><b>Ficha oficial</b><small>Fichas 20 e 21 para preencher</small></span></a>'+
+      '<a class="dlcard mod" href="modelo-preenchimento-fichas-20-21.pdf" target="_blank" rel="noopener"><span class="ic">?</span><span><b>Modelo de preenchimento</b><small>Campos obrigatórios grifados</small></span></a></div>'+
+      '<h3 style="margin:18px 0 6px;font-size:17px">Enviar ficha preenchida e assinada</h3>'+
+      '<ul class="files" id="ffiles"></ul><label class="add"><input type="file" multiple accept="application/pdf,image/jpeg,image/png" id="finput">＋ Anexar ficha</label>'+
+      '<div class="acoes"><button class="btn azul" type="button" id="btnFicha" disabled>Enviar ficha</button></div><div class="msg" id="fmsg" role="alert"></div>';
+    }
+    h+='</section>';
+  }
+  $('cres').innerHTML=h;
+  if($('finput'))ligaFicha();
+  $('cres').scrollIntoView({behavior:'smooth',block:'start'});
+}
+var FICHA=[];
+function ligaFicha(){
+  FICHA=[];
+  function desenha(){
+    $('ffiles').innerHTML=FICHA.map(function(f,k){return '<li><span>'+esc(f.name)+'</span><small>'+tam(f.size)+'</small><button class="x" type="button" data-k="'+k+'" aria-label="Remover">×</button></li>'}).join('');
+    $('btnFicha').disabled=!FICHA.length;
+  }
+  $('finput').addEventListener('change',function(){
+    Array.prototype.forEach.call(this.files,function(f){if(f.size<=MAX_MB*1048576)FICHA.push(f);else $('fmsg').textContent='Arquivo maior que '+MAX_MB+' MB: '+f.name});
+    this.value='';desenha();
+  });
+  $('ffiles').addEventListener('click',function(e){var b=e.target.closest('.x');if(!b)return;e.stopPropagation();FICHA.splice(+b.dataset.k,1);desenha()});
+  $('btnFicha').addEventListener('click',function(){
+    var bt=this, i=0; bt.disabled=true; $('fmsg').textContent='';
+    function prox(){
+      if(i>=FICHA.length)return Promise.resolve();
+      var f=FICHA[i++]; bt.textContent='Enviando '+i+' de '+FICHA.length+'…';
+      return preparaArquivo(f).then(function(a){return post({acao:'fichaAssinada',nome:CONSULTA.nome,telefone:CONSULTA.tel,nomeArq:a.nome,mime:a.mime,dados:a.b64})}).then(prox);
+    }
+    prox().then(function(){return post({acao:'consultar',nome:CONSULTA.nome,telefone:CONSULTA.tel})}).then(desenhaConsulta)
+      .catch(function(e){$('fmsg').textContent=e.message;bt.disabled=false;bt.textContent='Enviar ficha'});
+  });
+}
+
+// ======== GESTOR ========
+var GT=null, GLISTA=[], GFILTRO='Aguardando aprovação';
+function gtoken(){if(GT)return GT;try{GT=sessionStorage.getItem('cadmed_gt')}catch(e){}return GT}
+function gpost(b){b.token=gtoken();return post(b).catch(function(e){if(/^SESSAO/.test(e.message)){gsair();throw new Error('Sua sessão expirou. Entre novamente.')}throw e})}
+function gtela(qual){['g-login','g-troca','g-painel'].forEach(function(id){$(id).hidden=id!==qual})}
+function abreGestor(){ if(gtoken()){gtela('g-painel');carregaLista()}else gtela('g-login') }
+function gsair(){GT=null;try{sessionStorage.removeItem('cadmed_gt')}catch(e){};$('gsenha').value='';gtela('g-login')}
+$('btnSair').addEventListener('click',gsair);
+$('gsenha').addEventListener('keydown',function(e){if(e.key==='Enter')$('btnEntrar').click()});
+$('btnEntrar').addEventListener('click',function(){
+  var b=this; $('gmsg').textContent=''; b.disabled=true; b.textContent='Entrando…';
+  post({acao:'login',usuario:$('guser').value,senha:$('gsenha').value}).then(function(j){
+    GT=j.token; try{sessionStorage.setItem('cadmed_gt',j.token)}catch(e){}
+    $('g-quem').textContent='Conectado como '+j.usuario;
+    if(j.trocar){abreTroca(true)}else{gtela('g-painel');carregaLista()}
+  }).catch(function(e){$('gmsg').textContent=e.message}).then(function(){b.disabled=false;b.textContent='Entrar'});
+});
+var trocaPrimeira=false;
+function abreTroca(primeira){
+  trocaPrimeira=primeira; $('tmsg').textContent=''; $('gnova').value=$('gnova2').value=$('gatual').value='';
+  $('g-troca-tit').textContent=primeira?'Crie sua senha':'Trocar senha';
+  $('g-troca-sub').textContent=primeira?'Este é o seu primeiro acesso. Crie uma senha só sua, com pelo menos 6 caracteres.':'Digite a senha atual e a nova senha (pelo menos 6 caracteres).';
+  $('g-atual-box').hidden=primeira; $('btnCancelarSenha').hidden=primeira; gtela('g-troca');
+}
+$('btnMudarSenha').addEventListener('click',function(){abreTroca(false)});
+$('btnCancelarSenha').addEventListener('click',function(){gtela('g-painel')});
+$('btnSalvarSenha').addEventListener('click',function(){
+  var n=$('gnova').value; $('tmsg').textContent='';
+  if(n.length<6){$('tmsg').textContent='A senha precisa ter pelo menos 6 caracteres.';return}
+  if(n!==$('gnova2').value){$('tmsg').textContent='As duas senhas não são iguais.';return}
+  var b=this; b.disabled=true;
+  gpost({acao:'trocarSenha',nova:n,atual:$('gatual').value}).then(function(){gtela('g-painel');carregaLista()})
+    .catch(function(e){$('tmsg').textContent=e.message}).then(function(){b.disabled=false});
+});
+$('btnAtualizar').addEventListener('click',carregaLista);
+$('gbusca').addEventListener('input',desenhaLista);
+function carregaLista(){
+  $('glista').innerHTML='<div class="vazio">Carregando…</div>';
+  gpost({acao:'listar'}).then(function(j){GLISTA=j.lista;$('g-quem').textContent='Conectado como '+j.usuario;desenhaLista()})
+    .catch(function(e){$('glista').innerHTML='<div class="msg">'+esc(e.message)+'</div>'});
+}
+var FILTROS=['Aguardando aprovação','Aprovado','Ficha assinada recebida','Reprovado','Todos'];
+function desenhaLista(){
+  var cont={};GLISTA.forEach(function(c){cont[c.situacao]=(cont[c.situacao]||0)+1});
+  $('gfiltros').innerHTML=FILTROS.map(function(f){var n=f==='Todos'?GLISTA.length:(cont[f]||0);return '<button class="chip" type="button" aria-pressed="'+(GFILTRO===f)+'" data-f="'+f+'">'+(f==='Aguardando aprovação'?'Aguardando':f==='Ficha assinada recebida'?'Ficha recebida':f)+' ('+n+')</button>'}).join('');
+  var q=$('gbusca').value.trim().toUpperCase();
+  var l=GLISTA.filter(function(c){return (GFILTRO==='Todos'||c.situacao===GFILTRO)&&(!q||String(c.nome).toUpperCase().indexOf(q)>=0||String(c.protocolo).indexOf(q)>=0)});
+  if(!l.length){$('glista').innerHTML='<div class="vazio">Nenhum cadastro aqui.</div>';return}
+  $('glista').innerHTML=l.map(function(c){
+    var ac='<a class="btn peq" href="'+esc(c.pasta)+'" target="_blank" rel="noopener">Abrir pasta</a>';
+    if(c.situacao==='Aguardando aprovação')ac+='<button class="btn peq azul" data-ac="aprovar" data-p="'+esc(c.protocolo)+'">Aprovar</button><button class="btn peq verm" data-ac="reprovar" data-p="'+esc(c.protocolo)+'">Reprovar</button>';
+    else ac+='<button class="btn peq" data-ac="reabrir" data-p="'+esc(c.protocolo)+'">Voltar para análise</button>';
+    var obs='';
+    if(c.situacao!=='Aguardando aprovação'&&c.por)obs+='<div class="obs">'+(c.situacao==='Reprovado'?'Reprovado':'Aprovado')+' por <b>'+esc(c.por)+'</b> em '+esc(c.quando)+(c.motivo?'<br><b>Motivo:</b> '+esc(c.motivo):'')+'</div>';
+    if(c.ficha)obs+='<div class="obs">Ficha assinada recebida em <b>'+esc(c.ficha)+'</b></div>';
+    return '<div class="item" id="it-'+esc(c.protocolo)+'"><div class="top2"><div><div class="nm">'+esc(c.nome)+'</div><div class="meta">Protocolo '+esc(c.protocolo)+' · '+esc(c.enviadoEm)+'</div><div class="meta">'+esc(c.telefone)+' · '+esc(c.email)+' · '+esc(c.estadoCivil)+'</div><div class="meta">'+esc(c.qtd)+' arquivos · Anti-HBs: '+esc(c.antiHbs)+(c.opcionais&&c.opcionais!=='—'?' · Opcionais: '+esc(c.opcionais):'')+'</div></div><span class="status '+classeSit(c.situacao)+'">'+esc(c.situacao==='Aguardando aprovação'?'Aguardando':c.situacao)+'</span></div>'+obs+'<div class="acoes">'+ac+'</div><div class="rep" hidden><label class="lab" style="margin-top:10px" for="mot-'+esc(c.protocolo)+'">Motivo da reprovação (o médico vai ver)</label><textarea id="mot-'+esc(c.protocolo)+'"></textarea><div class="acoes"><button class="btn peq verm" data-ac="confirmaReprovar" data-p="'+esc(c.protocolo)+'">Confirmar reprovação</button><button class="btn peq" data-ac="cancela">Cancelar</button></div></div><div class="msg"></div></div>';
+  }).join('');
+}
+$('gfiltros').addEventListener('click',function(e){var b=e.target.closest('.chip');if(!b)return;GFILTRO=b.dataset.f;desenhaLista()});
+$('glista').addEventListener('click',function(e){
+  var b=e.target.closest('button[data-ac]'); if(!b)return;
+  var it=b.closest('.item'), ac=b.dataset.ac, msg=it.querySelector('.msg');
+  if(ac==='reprovar'){it.querySelector('.rep').hidden=false;it.querySelector('textarea').focus();return}
+  if(ac==='cancela'){it.querySelector('.rep').hidden=true;return}
+  var corpo={acao:'decidir',protocolo:b.dataset.p,decisao:ac==='confirmaReprovar'?'reprovar':ac};
+  if(ac==='confirmaReprovar'){corpo.motivo=it.querySelector('textarea').value;if(corpo.motivo.trim().length<3){msg.textContent='Escreva o motivo.';return}}
+  b.disabled=true; msg.textContent='';
+  gpost(corpo).then(function(){carregaLista()})
+    .catch(function(e){msg.textContent=e.message;b.disabled=false});
+});
 
 leRascunho();
 montaDocs();
@@ -442,6 +703,7 @@ dbAbre().then(dbCarrega).then(function(n){
     $('tela-form').insertBefore(av,$('tela-form').firstChild);
   }
 });
+mostraTela(location.hash.slice(1));
 </script>
 </body>
 </html>
